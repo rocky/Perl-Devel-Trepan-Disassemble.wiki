@@ -6,12 +6,7 @@ Perl Disassembly plugin for L<Devel::Trepan> via L<B::Concise>
 
 =head1 SUMMARY
 
-This adds a "disassemble" command to the L<Devel::Trepan> debugger.
-
-This plugin uses B::Concise to disassemble a list of subroutines or a
-packages.  
-
-See "help" inside the debugger for a list of options.
+This adds a I<disassemble> command to the L<Devel::Trepan> debugger.
 
 =head1 DESCRIPTION
 
@@ -32,6 +27,74 @@ options:
 Use L<B::Concise> to disassemble a list of subroutines or a packages.  If
 no subroutine or package is specified, use the subroutine where the
 program is currently stopped.
+
+=head1 EXAMPLES
+
+  $ trepan.pl -e 1
+
+  (trepanpl): dissassemble
+  Package Main
+    main program:
+  =>  LISTOP (0xa0dd208)
+    	op_next		0
+    	op_sibling	0
+    	op_ppaddr	PL_ppaddr[OP_LEAVE]
+    	op_type		185
+    	op_flags	13
+    	op_private	64	
+    	op_first	0xa0e6f60
+    	op_last		0xa0e7298
+    OP (0xa0e6f60)
+    	op_next		0xa0dd228
+    	op_sibling	0xa0dd228
+    	op_ppaddr	PL_ppaddr[OP_ENTER]
+    	op_type		184
+    	op_flags	0
+    	op_private	0	
+    # 1: -src not supported for -e
+    COP (0xa0dd228)
+    	op_next		0xa0dd208
+    	op_sibling	0xa0e7298
+    	op_ppaddr	PL_ppaddr[OP_DBSTATE]
+    	op_type		182
+    	op_flags	1
+    	op_private	0	256
+    OP (0xa0e7298)
+    	op_next		0xa0dd208
+    	op_sibling	0
+    	op_ppaddr	PL_ppaddr[OP_NULL]
+    	op_type		0
+    	op_flags	1
+    	op_private	0	
+
+Above, the C<=E<gt>> indicates the next instruction to run. 
+
+By default I<disasm> is an alias for I<disassemble>. Here is the
+C<-tree> option; C<--tree> is okay too.
+
+   (trepanpl): disasm -tree
+
+    main program:
+    0xa0dd208-+-0xa0e6f60
+              |-# 1:  -src not supported for -e
+    0xa0dd228
+              `-0xa0e7298
+
+Finally, functions can be given
+
+   (trepanpl): disasm -basic File::Basename::basename
+
+    File::Basename::basename:
+    UNOP (0x8ad1d00)
+    	op_next		0
+    	op_sibling	0
+    	op_ppaddr	PL_ppaddr[OP_LEAVESUB]
+    	op_type		174
+    ...
+
+=head1 BUGS
+
+Add support for C<-e> via I<trepan.pl>'s temporary file renaming.
 
 =head1 AUTHORS
 
