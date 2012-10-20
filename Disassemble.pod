@@ -35,10 +35,17 @@ options:
     -loose
     -vt
     -ascii
+    -from I<line number>
+    -to  I<line_number>
 
 Use L<B::Concise> to disassemble a list of subroutines or a packages.  If
 no subroutine or package is specified, use the subroutine where the
 program is currently stopped.
+
+Flags C<-from> and C<-to> respectively exclude lines less than or
+greater that the supplied line number. Other flags are are the
+corresponding I<B::Concise> flags and that should be consulted for
+their meaning.
 
 =head1 EXAMPLES
 
@@ -92,7 +99,7 @@ C<-tree> option; C<--tree> is okay too.
     0xa0dd228
               `-0xa0e7298
 
-Finally, functions can be given
+Functions can be given:
 
    (trepanpl): disasm -basic File::Basename::basename
 
@@ -103,6 +110,11 @@ Finally, functions can be given
     	op_ppaddr	PL_ppaddr[OP_LEAVESUB]
     	op_type		174
     ...
+
+Finally, you can limit the range of output using C<-from> and/or C<-to>: 
+
+   (trepanpl): disasm -from 227 -to 236 -basic File::Basename::basename 
+  
 
 =head1 AUTHORS
 
