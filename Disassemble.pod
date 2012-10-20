@@ -24,9 +24,10 @@ This adds a I<disassemble> command to the L<Devel::Trepan> debugger.
 
 B<disassemble> [I<options>] [I<subroutine>|I<package-name> ...]
 
-options: 
+I<options>:
+
     -concise
-    -terse 
+    -terse
     -linenoise
     -debug
     -compact
@@ -35,8 +36,8 @@ options:
     -loose
     -vt
     -ascii
-    -from I<line number>
-    -to  I<line_number>
+    -from <line-number>
+    -to <line-number>
 
 Use L<B::Concise> to disassemble a list of subroutines or a packages.  If
 no subroutine or package is specified, use the subroutine where the
